@@ -1,69 +1,85 @@
-# Car Purchase Prediction — MLP Project 🚗🧠
+# Model Quality Estimation 📊
 
 ## 📌 Project Overview
-This project introduces **feedforward neural networks (MLP)** and their application to predicting car purchase decisions.  
-You will implement your own MLP from scratch, experiment with different activation functions, optimization algorithms, and evaluate performance on a real-world dataset.
+This project covers **validation techniques, hyperparameter optimization, and feature selection**.  
+You will learn how to correctly measure model quality, avoid data leaks, and improve model performance using systematic methods.
+
+---
+
+## 📂 Contents
+1. **One-Fold Validation**  
+2. **Cross-Validation (N-Fold Validation)**  
+3. **Hyperparameter Optimization**  
+4. **Feature Selection**  
 
 ---
 
 ## 🎯 Goals
-- Understand the basics of neural networks and MLP architecture  
-- Implement forward and backward propagation manually  
-- Apply gradient-based optimization (SGD and Adam)  
-- Explore the impact of different activation functions: sigmoid, ReLU, cosine  
-- Compare custom MLP with sklearn’s `MLPClassifier` and high-level frameworks (PyTorch/Keras/TensorFlow)  
-- Evaluate models using the **Gini score**
+- Understand validation schemes and avoid information leakage  
+- Learn one-fold, k-fold, group k-fold, stratified k-fold, and time-series splits  
+- Optimize hyperparameters using Grid Search, Randomized Search, and Bayesian optimization  
+- Apply feature selection methods (filters, wrappers, embedded, permutation importance, SHAP)  
 
 ---
 
-## 📂 Dataset
-- Source: "Don'tGetKicked" car purchase dataset  
-- Task: Predict whether a customer will buy a car based on features such as demographics, vehicle info, and purchase history  
-- Split dataset by `PurchDate`:  
-  - 33% earliest dates → training set  
-  - 33% middle dates → validation set  
-  - 33% latest dates → test set  
+## ⚙️ Instructions
+- Use Python 3  
+- Google Colab recommended for large computations  
+- Organize files clearly; store datasets in a `data/` subfolder  
+- Evaluation is human-based  
 
 ---
 
-## ⚙️ Tasks
-1. **Data Preparation**  
-   - Encode categorical variables (`LabelEncoder` or `OneHotEncoder`)  
-   - Handle unseen categories in validation/test sets  
+## 📈 Validation Techniques
 
-2. **MLP Implementation**  
-   - Create an MLP class with 1 hidden layer  
-   - Implement `fit`, `predict_proba`, and `predict` methods  
-   - Support configurable hidden layer size and activation function  
+### One-Fold Validation
+- Split dataset into **train** and **test**  
+- Methods:  
+  - **Random split** by sample index or user ID  
+  - **Out-of-time split** for temporal data  
+- Often need a **validation set**:  
+  - Train → train model  
+  - Validation → tune model/hyperparameters  
+  - Test → final evaluation  
 
-3. **Training Loop**  
-   - Forward pass, compute loss (Binary Cross Entropy)  
-   - Backpropagation, compute gradients, and update parameters  
-   - Experiment with batch size, learning rate, and optimizers  
-
-4. **Evaluation**  
-   - Compare validation Gini scores for different activation functions and optimizers  
-   - Compare custom MLP with sklearn’s `MLPClassifier` and high-level frameworks  
-
----
-
-## 🛠 Tech Stack
-- Python 3  
-- NumPy, Pandas  
-- Scikit-learn  
-- Optional: PyTorch, Keras, TensorFlow  
-- Google Colab for GPU acceleration  
+### Cross-Validation (N-Fold)
+- Split data into `N` folds  
+- Train on `N-1` folds, test on remaining fold; repeat `N` times  
+- Metrics averaged over folds  
+- Variants:  
+  - **K-Fold**  
+  - **Group K-Fold** → keeps grouped observations together  
+  - **Stratified K-Fold** → preserves target distribution  
+  - **TimeSeriesSplit** → handles time-dependent data  
+- Special case: **Leave-One-Out Validation** (LOO)  
 
 ---
 
-## 🏆 Bonus
-- Implement **Adam optimizer** manually for training the MLP  
-- Experiment with alternative activation functions  
+## 🛠 Hyperparameter Optimization
+- **Hyperparameters** → external parameters not updated during training  
+- Optimization methods:  
+  - **Grid Search** → exhaustive search of all combinations  
+  - **Randomized Grid Search** → random sampling of combinations  
+  - **Bayesian Optimization** → uses probability model to guide search  
+- Libraries: `hyperopt`, `optuna`  
 
 ---
 
-## 📈 Expected Outcomes
-- Achieve at least **0.15 Gini score** on validation data with custom MLP  
-- Observe the impact of activation functions and optimizers on model performance  
-- Compare results between manual implementation and high-level frameworks  
+## 🧩 Feature Selection
+- Reduce dimensionality, remove noise, improve model performance  
+- Methods:  
+  - **Unsupervised** → e.g., remove high NaN or correlated features  
+  - **Wrapper** → search subsets by model performance  
+  - **Filter** → statistics-based: `Pearson`, `Chi2`  
+  - **Embedded** → regularization methods: `Lasso`, `Ridge`  
+  - **Permutation Importance**  
+  - **SHAP values**  
 
+---
+
+## 📂 Tasks
+
+### Data Preprocessing
+- Read data  
+- Preprocess `"Interest Level"`  
+- Create features:  
