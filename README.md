@@ -1,85 +1,115 @@
-# Model Quality Estimation 📊
+# Generative Models 🎨
 
 ## 📌 Project Overview
-This project covers **validation techniques, hyperparameter optimization, and feature selection**.  
-You will learn how to correctly measure model quality, avoid data leaks, and improve model performance using systematic methods.
+This project explores **generative models in machine learning**, focusing on **Variational AutoEncoders (VAE)** and **Generative Adversarial Networks (GAN)**.  
+You will learn how to model the underlying data distribution and generate new realistic samples, using the **MNIST dataset** for handwritten digit generation.
 
 ---
 
 ## 📂 Contents
-1. **One-Fold Validation**  
-2. **Cross-Validation (N-Fold Validation)**  
-3. **Hyperparameter Optimization**  
-4. **Feature Selection**  
+1. **Discriminative vs Generative Models**  
+2. **Variational AutoEncoder (VAE)**  
+3. **Generative Adversarial Network (GAN)**  
+4. **Gradient Reversal Layer**  
+5. **Supervised Generative Models**  
 
 ---
 
 ## 🎯 Goals
-- Understand validation schemes and avoid information leakage  
-- Learn one-fold, k-fold, group k-fold, stratified k-fold, and time-series splits  
-- Optimize hyperparameters using Grid Search, Randomized Search, and Bayesian optimization  
-- Apply feature selection methods (filters, wrappers, embedded, permutation importance, SHAP)  
+- Understand the difference between **discriminative** and **generative** models  
+- Implement **VAE** and **GAN** architectures  
+- Explore and visualize the **latent space**  
+- Train supervised variants of generative models  
+- Learn how to control generated outputs with latent variables  
+- Understand ELBO loss for VAE and adversarial losses for GAN  
 
 ---
 
 ## ⚙️ Instructions
-- Use Python 3  
-- Google Colab recommended for large computations  
-- Organize files clearly; store datasets in a `data/` subfolder  
-- Evaluation is human-based  
+- Use **Python 3**  
+- Recommended: **Jupyter Notebook** or **Google Colab** for GPU support  
+- Organize notebooks clearly; store datasets in a `data/` subfolder  
+- Evaluation is **human-based**  
 
 ---
 
-## 📈 Validation Techniques
+## 🧠 Key Concepts
 
-### One-Fold Validation
-- Split dataset into **train** and **test**  
-- Methods:  
-  - **Random split** by sample index or user ID  
-  - **Out-of-time split** for temporal data  
-- Often need a **validation set**:  
-  - Train → train model  
-  - Validation → tune model/hyperparameters  
-  - Test → final evaluation  
+### Discriminative vs Generative Models
+- **Discriminative models** → Learn \(P(y|x)\), classify or predict  
+- **Generative models** → Learn \(P(x)\) or \(P(x, y)\), generate realistic samples  
+- Introduce a **latent variable** \(z\) to capture underlying factors  
 
-### Cross-Validation (N-Fold)
-- Split data into `N` folds  
-- Train on `N-1` folds, test on remaining fold; repeat `N` times  
-- Metrics averaged over folds  
-- Variants:  
-  - **K-Fold**  
-  - **Group K-Fold** → keeps grouped observations together  
-  - **Stratified K-Fold** → preserves target distribution  
-  - **TimeSeriesSplit** → handles time-dependent data  
-- Special case: **Leave-One-Out Validation** (LOO)  
+### Variational AutoEncoder (VAE)
+- Compress input data to **latent vector** \(z\) and reconstruct input  
+- Latent space is **probabilistic**: \(z \sim N(\mu, \sigma)\)  
+- Use **ELBO loss** for training → balances reconstruction and latent distribution  
+- Tasks:  
+  - Train VAE on MNIST  
+  - Visualize latent space colored by digits  
+  - Generate a 15x15 grid of digits from latent space  
 
----
+### Generative Adversarial Network (GAN)
+- **Generator (G)** → generates fake data from random noise  
+- **Discriminator (D)** → distinguishes real vs fake data  
+- Train **adversarially**: G improves to fool D, D improves to detect fakes  
+- Tasks:  
+  - Implement Generator and Discriminator  
+  - Train GAN on MNIST  
+  - Visualize 15x15 grid of generated digits  
+  - Track generator and discriminator losses  
 
-## 🛠 Hyperparameter Optimization
-- **Hyperparameters** → external parameters not updated during training  
-- Optimization methods:  
-  - **Grid Search** → exhaustive search of all combinations  
-  - **Randomized Grid Search** → random sampling of combinations  
-  - **Bayesian Optimization** → uses probability model to guide search  
-- Libraries: `hyperopt`, `optuna`  
+### Gradient Reversal Layer
+- Combine generator and discriminator training in **single backward pass**  
+- Helps stabilize GAN training and achieve similar quality  
 
----
-
-## 🧩 Feature Selection
-- Reduce dimensionality, remove noise, improve model performance  
-- Methods:  
-  - **Unsupervised** → e.g., remove high NaN or correlated features  
-  - **Wrapper** → search subsets by model performance  
-  - **Filter** → statistics-based: `Pearson`, `Chi2`  
-  - **Embedded** → regularization methods: `Lasso`, `Ridge`  
-  - **Permutation Importance**  
-  - **SHAP values**  
+### Supervised Generative Models
+- Conditional generation of digits based on labels  
+- Tasks:  
+  - Supervised VAE with latent vector + label  
+  - Supervised GAN to control generated digit  
+  - Visualize generated digits for all classes  
 
 ---
 
 ## 📂 Tasks
 
-### Data Preprocessing
-- Read data  
-- Preprocess `"Interest Level"`  
-- Create features:  
+### VAE Tasks
+- Train VAE with 2D latent vector  
+- Plot latent space for each digit  
+- Generate 15x15 mesh of digits  
+
+### Supervised VAE Tasks
+- Train 1D latent VAE with labels as decoder input  
+- Generate 15x10 grid of digits  
+
+### GAN Tasks
+- Implement Generator and Discriminator  
+- Train GAN on MNIST  
+- Plot generator & discriminator loss curves  
+- Generate 15x15 digit grid  
+
+### Gradient Reversal Tasks
+- Explain concept  
+- Implement single-step backward with gradient reversal  
+
+### Supervised GAN Tasks
+- Modify GAN for conditional generation  
+- Visualize 10 digits for same latent input  
+
+---
+
+## 🎁 Bonus Part
+- Explore **diffusion models** and implement a simple version on MNIST  
+
+---
+
+## 📚 References
+- MNIST dataset: [http://yann.lecun.com/exdb/mnist/](http://yann.lecun.com/exdb/mnist/)  
+- VAE paper: Kingma & Welling, 2013  
+- GAN paper: Goodfellow et al., 2014  
+
+---
+
+## 💡 Feedback
+Please leave feedback to help improve the project experience.
