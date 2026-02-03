@@ -1,92 +1,69 @@
-# Unsupervised Learning — Dimensionality Reduction Project
+# Car Purchase Prediction — MLP Project 🚗🧠
 
-📌 **Project Overview**  
-This project introduces **unsupervised learning** with a focus on **dimensionality reduction**.  
-You will learn how to reduce high-dimensional data into lower dimensions while preserving meaningful structure, explore linear and nonlinear methods, and apply them to real datasets like MNIST, book recommendations, and video backgrounds.
-
----
-
-🎯 **Goals**
-
-- Understand the **curse of dimensionality** and its impact on models  
-- Explore linear dimensionality reduction methods: **PCA, SVD, Randomized-SVD, NMF**  
-- Explore nonlinear dimensionality reduction: **t-SNE, UMAP, Locally Linear Embedding (LLE)**  
-- Apply dimensionality reduction to:
-  - Classification with sparse features (Book Recommendation dataset)  
-  - Visualization of handwritten digits (MNIST)  
-  - Image compression  
-  - Background detection in videos  
-- Compare models based on performance, computation time, and explained variance  
+## 📌 Project Overview
+This project introduces **feedforward neural networks (MLP)** and their application to predicting car purchase decisions.  
+You will implement your own MLP from scratch, experiment with different activation functions, optimization algorithms, and evaluate performance on a real-world dataset.
 
 ---
 
-📂 **Datasets**
-
-- **Book Recommendation Dataset** — user-book ratings for age prediction  
-  - [Ratings.csv](https://www.kaggle.com/datasets/arashnic/book-recommendation-dataset)  
-  - [Users.csv](https://www.kaggle.com/datasets/arashnic/book-recommendation-dataset)  
-- **MNIST** — handwritten digits (vectorized for dimensionality reduction)  
-  - [Download MNIST](http://yann.lecun.com/exdb/mnist/)  
-- **Background Models Challenge Video** — street camera video for background detection  
-  - [BMC Dataset](http://backgroundmodelschallenge.eu/)  
+## 🎯 Goals
+- Understand the basics of neural networks and MLP architecture  
+- Implement forward and backward propagation manually  
+- Apply gradient-based optimization (SGD and Adam)  
+- Explore the impact of different activation functions: sigmoid, ReLU, cosine  
+- Compare custom MLP with sklearn’s `MLPClassifier` and high-level frameworks (PyTorch/Keras/TensorFlow)  
+- Evaluate models using the **Gini score**
 
 ---
 
-🧠 **Concepts Covered**
-
-- Curse of dimensionality and its effects  
-- Linear decomposition methods: SVD, PCA, NMF  
-- Nonlinear manifold learning: t-SNE, UMAP, LLE  
-- Sparse matrix representations for high-dimensional data  
-- Image compression and low-rank approximations  
-- Visualization techniques for high-dimensional data  
-
----
-
-⚙️ **Tasks**
-
-**Exploration & Questions**  
-- Identify which models are affected by the curse of dimensionality  
-- Compare PCA vs SVD, NMF vs SVD  
-- Explain the structure of Locally Linear Embedding (LLE)  
-
-**Dimensionality Reduction with Sparse Features**  
-- Build user-book interaction matrix  
-- Split dataset into train/validation/test sets  
-- Train **linear and random forest models** on original and reduced features  
-- Apply **PCA and UMAP** and evaluate fitting time and performance  
-
-**Visualization of MNIST Digits**  
-- Transform image vectors into 2D space using PCA, SVD, t-SNE, UMAP, LLE  
-- Compare separation of classes and model effectiveness  
-
-**Image Compression**  
-- Apply SVD to grayscale images  
-- Vary rank and reconstruct images  
-- Plot singular value spectrum and explained variance  
-
-**Background Detection in Video**  
-- Load video and represent as matrix  
-- Apply low-rank SVD approximation  
-- Reconstruct background and analyze optimal rank  
-
-**Submission**  
-- Save one of your dimensionality reduction models  
-- Ensure it can compress a new sample for evaluation  
-
-**Bonus**  
-- Compress face expression data and explore transformations (sad ↔ happy)  
+## 📂 Dataset
+- Source: "Don'tGetKicked" car purchase dataset  
+- Task: Predict whether a customer will buy a car based on features such as demographics, vehicle info, and purchase history  
+- Split dataset by `PurchDate`:  
+  - 33% earliest dates → training set  
+  - 33% middle dates → validation set  
+  - 33% latest dates → test set  
 
 ---
 
-🛠 **Tech Stack**
+## ⚙️ Tasks
+1. **Data Preparation**  
+   - Encode categorical variables (`LabelEncoder` or `OneHotEncoder`)  
+   - Handle unseen categories in validation/test sets  
 
+2. **MLP Implementation**  
+   - Create an MLP class with 1 hidden layer  
+   - Implement `fit`, `predict_proba`, and `predict` methods  
+   - Support configurable hidden layer size and activation function  
+
+3. **Training Loop**  
+   - Forward pass, compute loss (Binary Cross Entropy)  
+   - Backpropagation, compute gradients, and update parameters  
+   - Experiment with batch size, learning rate, and optimizers  
+
+4. **Evaluation**  
+   - Compare validation Gini scores for different activation functions and optimizers  
+   - Compare custom MLP with sklearn’s `MLPClassifier` and high-level frameworks  
+
+---
+
+## 🛠 Tech Stack
 - Python 3  
-- NumPy & Pandas  
-- scikit-learn (PCA, SVD, NMF)  
-- UMAP-learn  
-- Matplotlib / Seaborn  
-- OpenCV2 (for video processing)  
+- NumPy, Pandas  
+- Scikit-learn  
+- Optional: PyTorch, Keras, TensorFlow  
+- Google Colab for GPU acceleration  
 
 ---
+
+## 🏆 Bonus
+- Implement **Adam optimizer** manually for training the MLP  
+- Experiment with alternative activation functions  
+
+---
+
+## 📈 Expected Outcomes
+- Achieve at least **0.15 Gini score** on validation data with custom MLP  
+- Observe the impact of activation functions and optimizers on model performance  
+- Compare results between manual implementation and high-level frameworks  
 
